@@ -3,685 +3,1773 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taskly — Task Management, Simplified</title>
+  <title>EmpireFlow — Live Like a Mogul</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f1a;
-      --bg-soft: #111729;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-soft: #475569;
-      --muted: #94a3b8;
-      --border: #e2e8f0;
-      --primary: #6366f1;
-      --primary-600: #4f46e5;
-      --primary-50: #eef2ff;
-      --accent: #22d3ee;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --shadow-lg: 0 20px 50px -20px rgba(15, 23, 42, 0.25);
-      --shadow-md: 0 10px 25px -10px rgba(15, 23, 42, 0.15);
-      --radius-lg: 20px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      /* Quiet Luxury palette */
+      --bg:            #07070C;
+      --bg-2:          #0C0C14;
+      --surface:       #12121C;
+      --surface-2:     #181826;
+      --surface-3:     #1F1F2E;
+      --line:          rgba(255, 255, 255, 0.06);
+      --line-strong:   rgba(255, 255, 255, 0.12);
+
+      --text:          #F4EFE3;
+      --text-2:        #B8B5A8;
+      --text-3:        #6E6B5F;
+      --muted:         #4A4A55;
+
+      --gold:          #D4A857;
+      --gold-2:        #E8C77B;
+      --gold-3:        #B98D3E;
+      --gold-deep:     #8A6630;
+      --gold-glass:    rgba(212, 168, 87, 0.12);
+
+      --rose:          #C97A78;
+      --sage:          #88A98A;
+      --indigo:        #6B7AB8;
+      --plum:          #8E6FA3;
+
+      --shadow-xl:     0 60px 120px -40px rgba(0,0,0,0.7), 0 30px 60px -30px rgba(0,0,0,0.5);
+      --shadow-lg:     0 30px 60px -25px rgba(0,0,0,0.6);
+      --shadow-md:     0 12px 30px -12px rgba(0,0,0,0.5);
+      --shadow-gold:   0 20px 40px -15px rgba(212,168,87,0.35);
+
+      --radius-pill:   999px;
+      --radius-2xl:    28px;
+      --radius-xl:     22px;
+      --radius-lg:     18px;
+      --radius-md:     14px;
+      --radius-sm:     10px;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
-      background: #fbfbff;
-      line-height: 1.5;
+      background:
+        radial-gradient(1200px 800px at 80% -10%, rgba(212,168,87,0.08), transparent 60%),
+        radial-gradient(900px 700px at -10% 30%, rgba(107,122,184,0.06), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
-    a { text-decoration: none; color: inherit; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img, svg { display: block; max-width: 100%; }
 
-    /* ---------- Navigation ---------- */
+    .serif { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-weight: 500; letter-spacing: -0.01em; }
+    .italic { font-style: italic; }
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-2) 0%, var(--gold) 50%, var(--gold-3) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ======================== TOP NAV ======================== */
     .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: saturate(180%) blur(12px);
-      -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 7, 12, 0.6);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      max-width: 1280px; margin: 0 auto;
+      padding: 18px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 700; font-size: 18px; letter-spacing: 0.18em;
     }
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      display: grid; place-items: center;
+      box-shadow: 0 8px 24px -8px rgba(212,168,87,0.55), inset 0 1px 0 rgba(255,255,255,0.25);
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 15px;
-      color: var(--text-soft);
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-mark svg { width: 18px; height: 18px; color: #2a1f0d; }
+    .brand-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 24px; letter-spacing: 0.02em; }
+    .brand-name b { font-style: normal; font-weight: 700; letter-spacing: 0.16em; font-size: 16px; font-family: 'Inter', sans-serif; margin-left: 4px; vertical-align: 2px; }
+
+    .nav-links { display: flex; gap: 32px; font-size: 14px; color: var(--text-2); font-weight: 500; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-2); }
+
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: var(--radius-pill);
+      font-weight: 600; font-size: 14px; letter-spacing: 0.02em;
+      transition: transform .2s ease, background .2s ease, box-shadow .25s ease, border-color .2s ease;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
-    .btn-ghost { color: var(--text); }
-    .btn-ghost:hover { background: #f1f5f9; }
+    .btn-ghost { color: var(--text-2); }
+    .btn-ghost:hover { color: var(--text); background: var(--surface-2); }
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.6);
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      color: #1a1306; box-shadow: var(--shadow-gold);
     }
-    .btn-primary:hover { background: var(--primary-600); transform: translateY(-1px); }
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 24px 50px -18px rgba(212,168,87,0.5); }
+    .btn-outline { color: var(--text); border-color: var(--line-strong); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-2); }
 
-    .nav-toggle {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      background: #fff;
+    /* ======================== HERO ======================== */
+    .hero { position: relative; padding: 100px 32px 60px; overflow: hidden; }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(700px 500px at 70% 30%, rgba(212,168,87,0.10), transparent 60%),
+        radial-gradient(600px 500px at 20% 80%, rgba(142,111,163,0.08), transparent 65%);
     }
-    .nav-toggle span {
-      display: block;
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-      position: relative;
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 70%);
+      opacity: 0.6;
     }
-    .nav-toggle span::before,
-    .nav-toggle span::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-    }
-    .nav-toggle span::before { top: -6px; }
-    .nav-toggle span::after { top: 6px; }
 
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 80px 24px 96px;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: -40% -20% auto auto;
-      width: 720px;
-      height: 720px;
-      background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.18), transparent 60%);
-      filter: blur(20px);
-      z-index: 0;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -30%;
-      left: -10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.15), transparent 60%);
-      filter: blur(20px);
-      z-index: 0;
-    }
     .hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 64px;
+      position: relative; z-index: 1;
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 72px;
       align-items: center;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--primary-50);
-      color: var(--primary-600);
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid #e0e7ff;
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: var(--radius-pill);
+      background: var(--gold-glass);
+      border: 1px solid rgba(212,168,87,0.25);
+      color: var(--gold-2);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
     }
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 0 4px rgba(212,168,87,0.18); }
 
     .hero h1 {
-      margin: 20px 0 18px;
-      font-size: clamp(2rem, 4.5vw, 3.5rem);
-      line-height: 1.08;
+      margin: 24px 0 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: 1.02;
       letter-spacing: -0.02em;
-      font-weight: 800;
     }
-    .hero h1 .accent {
-      background: linear-gradient(120deg, var(--primary) 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+    .hero h1 .l2 { display: block; font-style: italic; font-weight: 400; }
     .hero p.lead {
-      margin: 0 0 28px;
-      font-size: clamp(1rem, 1.4vw, 1.125rem);
-      color: var(--text-soft);
-      max-width: 560px;
+      margin: 0 0 36px; max-width: 540px;
+      color: var(--text-2);
+      font-size: clamp(1rem, 1.1vw, 1.125rem);
+      line-height: 1.7;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .hero-actions .btn { padding: 14px 22px; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
+    .hero-actions .btn { padding: 16px 26px; font-size: 15px; }
 
-    .trust {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .avatars {
-      display: flex;
-    }
+    .trust { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; color: var(--text-3); font-size: 13px; }
+    .avatars { display: flex; }
     .avatars span {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      margin-left: -8px;
-      background: linear-gradient(135deg, #c7d2fe, #a5f3fc);
-      display: grid;
-      place-items: center;
-      color: var(--primary-600);
-      font-weight: 700;
-      font-size: 12px;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2px solid var(--bg);
+      margin-left: -10px;
+      display: grid; place-items: center;
+      color: #1a1306; font-weight: 700; font-size: 12px;
     }
     .avatars span:first-child { margin-left: 0; }
-    .stars { color: var(--warning); letter-spacing: 2px; }
+    .avatars span:nth-child(1) { background: linear-gradient(135deg,#d6b88a,#a07a3c); }
+    .avatars span:nth-child(2) { background: linear-gradient(135deg,#b98d6b,#6b4928); }
+    .avatars span:nth-child(3) { background: linear-gradient(135deg,#cdaa84,#8e6f3d); }
+    .avatars span:nth-child(4) { background: linear-gradient(135deg,#e8c77b,#b98d3e); }
+    .stars { color: var(--gold-2); letter-spacing: 4px; font-size: 14px; }
 
-    /* ---------- Hero visual (mock app) ---------- */
-    .hero-visual {
+    /* ======================== PHONE FRAME ======================== */
+    .hero-visual { position: relative; min-height: 700px; }
+    .phone {
       position: relative;
-      perspective: 1600px;
+      width: 320px;
+      height: 660px;
+      border-radius: 50px;
+      background: linear-gradient(180deg, #1a1a26 0%, #0e0e16 100%);
+      padding: 12px;
+      box-shadow:
+        var(--shadow-xl),
+        inset 0 0 0 1px rgba(255,255,255,0.08),
+        inset 0 0 0 6px rgba(0,0,0,0.5);
     }
-    .board {
-      background: #fff;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
+    .phone-screen {
+      position: relative;
+      width: 100%; height: 100%;
+      border-radius: 38px;
+      background: var(--bg);
       overflow: hidden;
-      transform: rotateY(-6deg) rotateX(4deg);
-      transform-origin: center;
+      isolation: isolate;
     }
-    .board-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      background: #fafbff;
-    }
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #cbd5e1;
-    }
-    .dot.r { background: #fb7185; }
-    .dot.y { background: #fbbf24; }
-    .dot.g { background: #34d399; }
-    .board-title {
-      margin-left: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .board-body {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      padding: 18px;
-      background: linear-gradient(180deg, #ffffff, #f8fafc);
-    }
-    .col {
-      background: #f1f5f9;
-      border-radius: var(--radius-md);
-      padding: 12px;
-      min-height: 280px;
-    }
-    .col-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .col-count {
-      background: #fff;
-      color: var(--text-soft);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .card {
-      background: #fff;
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-      border: 1px solid #eef2f7;
-    }
-    .card-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .tag-design { background: #ede9fe; color: #6d28d9; }
-    .tag-dev    { background: #cffafe; color: #0e7490; }
-    .tag-mkt    { background: #fef3c7; color: #92400e; }
-    .tag-bug    { background: #fee2e2; color: #b91c1c; }
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-    }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .meta-left { display: flex; align-items: center; gap: 8px; }
-    .check {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      border: 1.5px solid var(--border);
-      display: inline-grid;
-      place-items: center;
-      color: transparent;
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-    .check.done {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-    .mini-avatars { display: flex; }
-    .mini-avatars span {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      margin-left: -6px;
-      font-size: 9px;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 700;
-    }
-    .mini-avatars span:nth-child(1) { background: #6366f1; margin-left: 0; }
-    .mini-avatars span:nth-child(2) { background: #22d3ee; }
-    .mini-avatars span:nth-child(3) { background: #f59e0b; }
-
-    /* Floating stat cards */
-    .float-card {
+    .notch {
       position: absolute;
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: float 5s ease-in-out infinite;
+      top: 10px; left: 50%; transform: translateX(-50%);
+      width: 110px; height: 28px;
+      background: #000; border-radius: 16px;
+      z-index: 20;
     }
-    .float-card .ic {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .float-card .label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .float-card .value {
-      font-size: 14px;
-      font-weight: 700;
+    .status-bar {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px 8px;
+      font-size: 13px; font-weight: 600;
       color: var(--text);
     }
-    .float-1 {
-      top: 8%;
-      left: -6%;
-      animation-delay: 0s;
-    }
-    .float-1 .ic { background: #dcfce7; color: #16a34a; }
-    .float-2 {
-      bottom: 10%;
-      right: -4%;
-      animation-delay: 1.5s;
-    }
-    .float-2 .ic { background: #ede9fe; color: #7c3aed; }
+    .status-icons { display: flex; gap: 5px; align-items: center; }
+    .status-icons svg { width: 14px; height: 14px; opacity: .9; }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-10px); }
+    .home-indicator {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      bottom: 8px; width: 110px; height: 4px; border-radius: 4px;
+      background: rgba(255,255,255,0.35);
+      z-index: 30;
     }
 
-    /* ---------- Tablet ---------- */
-    @media (max-width: 1024px) {
-      .hero { padding: 64px 24px 80px; }
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 56px;
-      }
-      .hero p.lead { max-width: none; }
-      .board { transform: none; max-width: 640px; margin: 0 auto; }
-      .float-1 { left: 0; }
-      .float-2 { right: 0; }
-      .nav-links { gap: 22px; }
+    /* ======================== TAB BAR (premium) ======================== */
+    .tabbar {
+      position: absolute; left: 12px; right: 12px; bottom: 18px;
+      height: 64px; border-radius: 22px;
+      background: rgba(15, 15, 22, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line-strong);
+      display: grid; grid-template-columns: 1fr 1fr 80px 1fr 1fr;
+      align-items: center; justify-items: center;
+      z-index: 25;
+      box-shadow: 0 -10px 30px -10px rgba(0,0,0,0.5);
+    }
+    .tab {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      color: var(--text-3); font-size: 9px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .tab svg { width: 22px; height: 22px; }
+    .tab.active { color: var(--gold-2); }
+    .tab.active::before {
+      content: ''; position: absolute; top: 6px;
+      width: 4px; height: 4px; border-radius: 50%; background: var(--gold-2);
+      box-shadow: 0 0 8px var(--gold-2);
+    }
+    .fab-wrap { position: relative; }
+    .fab {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      display: grid; place-items: center;
+      box-shadow:
+        0 14px 30px -10px rgba(212,168,87,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        inset 0 -3px 8px rgba(0,0,0,0.2);
+      transform: translateY(-22px);
+      color: #1a1306;
+    }
+    .fab svg { width: 24px; height: 24px; stroke-width: 2.5; }
+
+    /* ======================== HERO PHONE LAYOUT ======================== */
+    .hero-phone-stage {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d;
+      perspective: 1800px;
+    }
+    .phone-main {
+      transform: rotateY(-8deg) rotateX(4deg) rotate(0deg);
+      z-index: 3;
+    }
+    .phone-side {
+      position: absolute;
+      width: 240px; height: 500px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #1a1a26, #0e0e16);
+      padding: 9px;
+      box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .phone-side .phone-screen { border-radius: 31px; }
+    .phone-left  { left: -90px; top: 60px;  transform: rotate(-10deg) translateZ(-100px); opacity: .55; z-index: 1; }
+    .phone-right { right: -90px; bottom: 40px; transform: rotate(10deg) translateZ(-100px); opacity: .55; z-index: 1; }
+
+    .glow {
+      position: absolute; inset: -40px;
+      background: radial-gradient(closest-side, rgba(212,168,87,0.18), transparent 70%);
+      z-index: 0; pointer-events: none;
+      filter: blur(20px);
     }
 
-    /* ---------- Mobile ---------- */
-    @media (max-width: 720px) {
-      .nav-inner { padding: 14px 20px; }
-      .nav-links, .nav-cta .btn-ghost { display: none; }
-      .nav-toggle { display: inline-flex; }
+    /* ======================== SCREEN: ONBOARDING ======================== */
+    .scr { position: relative; height: 100%; padding: 38px 22px 100px; overflow: hidden; }
+    .scr-onb {
+      background:
+        radial-gradient(360px 280px at 80% 10%, rgba(212,168,87,0.18), transparent 60%),
+        radial-gradient(300px 260px at 10% 90%, rgba(142,111,163,0.18), transparent 60%),
+        linear-gradient(180deg, #0a0a12, #07070c);
+    }
+    .onb-mark {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      display: grid; place-items: center;
+      box-shadow: var(--shadow-gold);
+      margin: 30px 0 26px;
+    }
+    .onb-mark svg { width: 26px; height: 26px; color: #2a1f0d; }
+    .onb-eyebrow {
+      font-size: 11px; letter-spacing: 0.32em; color: var(--gold-2); font-weight: 600; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .onb-title {
+      font-family: 'Cormorant Garamond', serif; font-weight: 500;
+      font-size: 38px; line-height: 1.04; letter-spacing: -0.01em; color: var(--text);
+      margin: 0 0 14px;
+    }
+    .onb-title em { font-style: italic; color: var(--gold-2); font-weight: 400; }
+    .onb-sub { color: var(--text-2); font-size: 13.5px; line-height: 1.6; max-width: 250px; margin-bottom: 30px; }
+    .onb-cta {
+      display: block; width: 100%;
+      padding: 16px; border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      color: #1a1306; font-weight: 700; font-size: 14px;
+      text-align: center; letter-spacing: 0.02em;
+      box-shadow: var(--shadow-gold);
+      margin-bottom: 12px;
+    }
+    .onb-link { text-align: center; color: var(--text-2); font-size: 13px; padding: 12px; }
+    .onb-link b { color: var(--gold-2); font-weight: 600; }
+    .onb-dots { display: flex; gap: 6px; margin: 24px 0 18px; justify-content: center; }
+    .onb-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.18); }
+    .onb-dots span.on { width: 24px; border-radius: 4px; background: var(--gold-2); }
 
-      .hero { padding: 48px 20px 64px; }
-      .hero-inner { gap: 44px; }
-
-      .hero-actions { flex-direction: column; align-items: stretch; }
-      .hero-actions .btn { width: 100%; }
-
-      .board-body {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 14px;
-      }
-      .col { min-height: auto; }
-      .col-hide-mobile { display: none; }
-
-      .float-1 { top: -14px; left: 8px; padding: 8px 10px; }
-      .float-1 .ic { width: 30px; height: 30px; }
-      .float-2 { bottom: -14px; right: 8px; padding: 8px 10px; }
-      .float-2 .ic { width: 30px; height: 30px; }
-
-      .trust { font-size: 13px; gap: 10px; }
+    .onb-orbit {
+      position: absolute; right: -60px; top: -40px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 220deg, transparent 0deg, rgba(212,168,87,0.22) 80deg, transparent 160deg);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+    .onb-coin {
+      position: absolute; right: 28px; top: 90px;
+      width: 88px; height: 88px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-2), var(--gold-3) 60%, var(--gold-deep));
+      box-shadow: 0 30px 60px -20px rgba(212,168,87,0.5), inset 0 4px 10px rgba(255,255,255,0.4), inset 0 -6px 14px rgba(0,0,0,0.4);
+      display: grid; place-items: center;
+      color: #2a1f0d;
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 36px;
     }
 
-    @media (max-width: 380px) {
-      .float-1, .float-2 { display: none; }
+    /* ======================== SCREEN: HOME ======================== */
+    .scr-home {
+      background: linear-gradient(180deg, #0a0a12, #07070c);
+      padding: 12px 18px 100px;
+    }
+    .home-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 4px 18px;
+    }
+    .greet { display: flex; align-items: center; gap: 12px; }
+    .avatar-ring {
+      width: 44px; height: 44px; border-radius: 50%;
+      padding: 2px;
+      background: conic-gradient(from 180deg, var(--gold-2), var(--gold-3), var(--gold-2));
+    }
+    .avatar-ring img, .avatar-ring .av-fallback {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: linear-gradient(135deg, #4a3a26, #2a1f12);
+      display: grid; place-items: center;
+      color: var(--gold-2); font-weight: 700; font-size: 14px;
+      border: 2px solid var(--bg);
+    }
+    .greet-text .greet-line { font-size: 12px; color: var(--text-3); letter-spacing: 0.04em; }
+    .greet-text .greet-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--text); font-weight: 600; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--text-2);
+      position: relative;
+    }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn .badge { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-2); border: 2px solid var(--bg); }
+
+    .quote-card {
+      position: relative;
+      padding: 18px 18px 18px 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .quote-card::before {
+      content: '"';
+      position: absolute; top: -10px; left: 14px;
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 60px; line-height: 1;
+      color: var(--gold-2); opacity: .4;
+    }
+    .quote-card p {
+      margin: 0 0 8px; font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 14px; line-height: 1.45; color: var(--text);
+    }
+    .quote-card .author { font-size: 11px; color: var(--text-3); letter-spacing: 0.06em; }
+
+    .hero-card {
+      position: relative; overflow: hidden;
+      padding: 18px; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #1a1126 0%, #1d1430 50%, #2a1d2d 100%);
+      border: 1px solid rgba(212,168,87,0.18);
+      margin-bottom: 14px;
+    }
+    .hero-card::before {
+      content: ''; position: absolute; right: -40px; top: -30px;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,87,0.35), transparent 70%);
+      filter: blur(10px);
+    }
+    .hero-card .pill {
+      display: inline-flex; padding: 4px 10px; border-radius: var(--radius-pill);
+      background: rgba(212,168,87,0.18);
+      color: var(--gold-2); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-card h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 22px; color: var(--text); margin: 0 0 4px; }
+    .hero-card .sub { font-size: 12px; color: var(--text-2); margin-bottom: 14px; }
+    .hero-card .cta {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,168,87,0.22);
+      font-size: 12.5px; font-weight: 600;
+    }
+    .hero-card .cta svg { width: 14px; height: 14px; color: var(--gold-2); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-card {
+      padding: 14px; border-radius: var(--radius-lg);
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .stat-card .ic {
+      width: 28px; height: 28px; border-radius: 9px;
+      display: grid; place-items: center; margin-bottom: 10px;
+      background: rgba(212,168,87,0.1); color: var(--gold-2);
+    }
+    .stat-card .ic svg { width: 14px; height: 14px; }
+    .stat-card .label { font-size: 10.5px; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .stat-card .val { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--text); font-weight: 600; }
+    .stat-card .val small { font-size: 11px; color: var(--text-3); margin-left: 2px; font-family: 'Inter', sans-serif; font-weight: 500; }
+
+    .priority {
+      padding: 14px 16px; border-radius: var(--radius-lg);
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .pri-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .pri-head .t { font-size: 12px; font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
+    .pri-head .more { color: var(--text-3); font-size: 11px; }
+    .pri-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+    .pri-item:first-of-type { border-top: 0; padding-top: 0; }
+    .pri-check {
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 1.5px solid var(--line-strong);
+      display: grid; place-items: center; color: transparent;
+      flex-shrink: 0;
+    }
+    .pri-check.done { background: var(--gold-2); border-color: var(--gold-2); color: #1a1306; }
+    .pri-item .txt { flex: 1; }
+    .pri-item .name { font-size: 12.5px; font-weight: 500; color: var(--text); }
+    .pri-item .meta { font-size: 10.5px; color: var(--text-3); margin-top: 2px; }
+    .pri-item .name.struck { color: var(--text-3); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.25); }
+    .pri-tag {
+      font-size: 9px; padding: 2px 8px; border-radius: var(--radius-pill);
+      background: rgba(212,168,87,0.12); color: var(--gold-2); font-weight: 700; letter-spacing: 0.08em;
+    }
+
+    /* ======================== SCREEN: CALENDAR ======================== */
+    .scr-cal { background: linear-gradient(180deg, #0a0a12, #07070c); padding: 12px 18px 100px; }
+    .cal-head {
+      display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 18px;
+    }
+    .cal-head h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; margin: 0; }
+    .cal-head h2 small { display: block; font-family: 'Inter'; font-style: normal; font-size: 11px; color: var(--text-3); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+
+    .week {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px;
+    }
+    .day {
+      padding: 10px 4px 10px; border-radius: 14px;
+      text-align: center;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .day .d { font-size: 9.5px; color: var(--text-3); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+    .day .n { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--text); }
+    .day.active {
+      background: linear-gradient(180deg, var(--gold-2), var(--gold-3));
+      border-color: var(--gold-2);
+    }
+    .day.active .d, .day.active .n { color: #1a1306; }
+    .day.has-event { position: relative; }
+    .day.has-event::after { content: ''; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--gold-2); }
+    .day.active.has-event::after { background: #1a1306; }
+
+    .timeline { position: relative; padding-left: 50px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 36px; top: 8px; bottom: 30px;
+      width: 1px; background: var(--line);
+    }
+    .t-row { position: relative; margin-bottom: 12px; }
+    .t-row .time { position: absolute; left: -50px; top: 4px; font-size: 10.5px; color: var(--text-3); width: 36px; text-align: right; font-weight: 600; }
+    .t-row .dot {
+      position: absolute; left: -16px; top: 8px; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--surface-3); border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--line-strong);
+    }
+    .t-row.now .dot { background: var(--gold-2); box-shadow: 0 0 0 4px rgba(212,168,87,0.18); }
+    .event-card {
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--surface); border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+    }
+    .event-card.rose { border-left-color: var(--rose); }
+    .event-card.sage { border-left-color: var(--sage); }
+    .event-card.indigo { border-left-color: var(--indigo); }
+    .event-card.plum { border-left-color: var(--plum); }
+    .event-card .t-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .event-card .t-sub { font-size: 10.5px; color: var(--text-3); margin-top: 3px; display: flex; gap: 8px; align-items: center; }
+    .ev-attendees { display: flex; margin-top: 8px; }
+    .ev-attendees span {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid var(--surface);
+      margin-left: -6px; display: grid; place-items: center;
+      font-size: 8px; color: #1a1306; font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+    }
+    .ev-attendees span:first-child { margin-left: 0; }
+    .ev-attendees span:nth-child(2) { background: linear-gradient(135deg, #b98d6b, #6b4928); }
+    .ev-attendees span:nth-child(3) { background: linear-gradient(135deg, #c4abdf, #6e4c8d); color: #fff; }
+
+    /* ======================== SCREEN: WELLNESS BODY ======================== */
+    .scr-well { background: linear-gradient(180deg, #0a0a12, #07070c); padding: 12px 18px 100px; }
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr; padding: 4px;
+      background: var(--surface); border-radius: var(--radius-pill); border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .seg button {
+      padding: 10px; font-size: 11.5px; font-weight: 600; color: var(--text-3);
+      border-radius: var(--radius-pill); letter-spacing: 0.04em;
+    }
+    .seg button.on {
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      color: #1a1306; box-shadow: 0 6px 16px -8px rgba(212,168,87,0.5);
+    }
+    .water-card {
+      padding: 18px; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #0c1a2c 0%, #11283f 60%, #0e1d33 100%);
+      border: 1px solid rgba(107,122,184,0.25);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .water-ring {
+      width: 84px; height: 84px; flex-shrink: 0;
+      position: relative;
+    }
+    .water-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .water-ring .ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 8; }
+    .water-ring .ring-fg { fill: none; stroke: url(#waterGrad); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 226; stroke-dashoffset: 56; }
+    .water-ring .center {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text);
+    }
+    .water-info .label { font-size: 11px; color: var(--text-3); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 4px; }
+    .water-info h4 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; margin: 0 0 8px; color: var(--text); }
+    .water-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .water-pills span {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: rgba(107,122,184,0.18); border: 1px solid rgba(107,122,184,0.3);
+      display: grid; place-items: center; font-size: 9px; color: var(--indigo);
+    }
+    .water-pills span.f { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+
+    .meal-card {
+      padding: 16px; border-radius: var(--radius-xl);
+      background: var(--surface); border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .mc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .mc-head .t { font-size: 12px; font-weight: 700; color: var(--text); letter-spacing: 0.04em; }
+    .mc-head .calo { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--gold-2); font-weight: 600; }
+    .meal-bar {
+      height: 8px; border-radius: 4px;
+      background: var(--surface-2); position: relative; overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .meal-bar::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 62%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--gold-3), var(--gold-2));
+    }
+    .meal-list { display: flex; flex-direction: column; gap: 10px; }
+    .meal-row { display: flex; align-items: center; gap: 12px; }
+    .meal-thumb {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(212,168,87,0.15), rgba(212,168,87,0.05));
+      border: 1px solid var(--line);
+      font-size: 18px;
+    }
+    .meal-row .name { flex: 1; font-size: 12.5px; font-weight: 500; }
+    .meal-row .name small { display: block; font-size: 10px; color: var(--text-3); margin-top: 2px; }
+    .meal-row .kcal { font-size: 11.5px; color: var(--gold-2); font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 14px; }
+
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quick-card {
+      padding: 14px; border-radius: var(--radius-lg);
+      background: var(--surface); border: 1px solid var(--line);
+      position: relative;
+    }
+    .quick-card .ic {
+      width: 32px; height: 32px; border-radius: 10px;
+      display: grid; place-items: center; margin-bottom: 10px;
+      background: rgba(136,169,138,0.12); color: var(--sage);
+    }
+    .quick-card.sup .ic { background: rgba(201,122,120,0.12); color: var(--rose); }
+    .quick-card .ic svg { width: 16px; height: 16px; }
+    .quick-card .lbl { font-size: 11px; color: var(--text-3); margin-bottom: 4px; }
+    .quick-card .val { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--text); font-weight: 600; }
+    .quick-card .val small { font-size: 11px; color: var(--text-3); font-family: 'Inter', sans-serif; font-weight: 500; }
+
+    /* ======================== SCREEN: WELLNESS MIND ======================== */
+    .mind-hero {
+      position: relative; overflow: hidden;
+      padding: 22px 18px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #1f1530 0%, #2b1c3a 60%, #38234a 100%);
+      border: 1px solid rgba(142,111,163,0.25);
+      margin-bottom: 14px;
+    }
+    .mind-hero::before {
+      content: ''; position: absolute; right: -40px; top: -30px; width: 180px; height: 180px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(232,199,123,0.25), transparent 70%);
+      filter: blur(20px);
+    }
+    .mind-hero .sm { font-size: 11px; color: var(--text-2); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; }
+    .mind-hero h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; margin: 0 0 4px; }
+    .mind-hero p { font-size: 12px; color: var(--text-2); margin: 0 0 14px; line-height: 1.5; }
+    .mood-row { display: flex; gap: 10px; }
+    .mood {
+      flex: 1; padding: 10px 6px; border-radius: 12px;
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .mood.on { background: rgba(212,168,87,0.18); border-color: rgba(212,168,87,0.5); }
+    .mood .e { font-size: 22px; line-height: 1; margin-bottom: 4px; }
+    .mood .l { font-size: 9px; color: var(--text-2); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+
+    .grat-card {
+      padding: 16px; border-radius: var(--radius-xl);
+      background: var(--surface); border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .grat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .grat-head .t { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; }
+    .grat-head .add {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--gold-glass); border: 1px solid rgba(212,168,87,0.3);
+      display: grid; place-items: center; color: var(--gold-2);
+    }
+    .grat-head .add svg { width: 12px; height: 12px; }
+    .grat-list { display: flex; flex-direction: column; gap: 10px; }
+    .grat-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+    .grat-item .num {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--gold-glass); color: var(--gold-2);
+      display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .grat-item .txt { font-size: 12px; color: var(--text); line-height: 1.5; }
+
+    .wins-card {
+      padding: 16px; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(136,169,138,0.08), rgba(136,169,138,0.02));
+      border: 1px solid rgba(136,169,138,0.2);
+    }
+    .wins-card .t { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; margin-bottom: 12px; }
+    .wins-list { display: flex; flex-direction: column; gap: 8px; }
+    .wins-row { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.03); }
+    .wins-row .ck {
+      width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0;
+      border: 1.5px solid var(--line-strong); display: grid; place-items: center; color: transparent;
+    }
+    .wins-row .ck.on { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .wins-row .ck.on svg { width: 10px; height: 10px; stroke-width: 3; }
+    .wins-row .txt { font-size: 12px; color: var(--text); }
+    .wins-row .txt.struck { color: var(--text-3); text-decoration: line-through; }
+
+    /* ======================== SCREEN: PROFILE ======================== */
+    .scr-prof { background: linear-gradient(180deg, #0a0a12, #07070c); padding: 12px 18px 100px; }
+    .prof-head { padding: 6px 4px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .prof-head h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; margin: 0; }
+    .prof-card {
+      position: relative; overflow: hidden;
+      padding: 22px 18px; border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #1a1408 0%, #2a1f0d 50%, #1a1408 100%);
+      border: 1px solid rgba(212,168,87,0.3);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .prof-card::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(232,199,123,0.18), transparent 50%),
+        radial-gradient(circle at 80% 100%, rgba(232,199,123,0.12), transparent 50%);
+    }
+    .prof-card > * { position: relative; }
+    .prof-avatar {
+      width: 72px; height: 72px; border-radius: 50%; padding: 3px;
+      background: conic-gradient(from 180deg, var(--gold-2), var(--gold-3), var(--gold-2));
+      margin: 0 auto 12px;
+    }
+    .prof-avatar div {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: linear-gradient(135deg, #4a3a26, #2a1f12);
+      display: grid; place-items: center;
+      color: var(--gold-2); font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600;
+      border: 2px solid #1a1408;
+    }
+    .prof-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin: 0 0 2px; color: var(--text); }
+    .prof-email { font-size: 11.5px; color: var(--text-3); margin-bottom: 14px; }
+    .prof-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold-2), var(--gold-3));
+      color: #1a1306; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      box-shadow: 0 8px 18px -8px rgba(212,168,87,0.5);
+    }
+    .prof-badge svg { width: 12px; height: 12px; }
+
+    .ana-card {
+      padding: 16px; border-radius: var(--radius-xl);
+      background: var(--surface); border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .ana-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .ana-head .t { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; }
+    .ana-head .pill { font-size: 10px; color: var(--text-3); padding: 4px 10px; background: var(--surface-2); border-radius: var(--radius-pill); }
+    .ana-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ana-cell { padding: 12px; border-radius: 12px; background: var(--surface-2); }
+    .ana-cell .lbl { font-size: 10px; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+    .ana-cell .val { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--text); font-weight: 600; }
+    .ana-cell .val small { font-size: 11px; color: var(--text-3); font-family: 'Inter', sans-serif; font-weight: 500; }
+    .ana-cell .val.gold { color: var(--gold-2); }
+    .ana-cell .val.sage { color: var(--sage); }
+    .ana-cell .val.indigo { color: var(--indigo); }
+    .ana-cell .val.rose { color: var(--rose); }
+    .spark { margin-top: 6px; height: 22px; }
+
+    .menu-card {
+      padding: 6px; border-radius: var(--radius-xl);
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .menu-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 12px;
+      transition: background .2s;
+    }
+    .menu-row + .menu-row { border-top: 1px solid var(--line); border-radius: 0; }
+    .menu-row .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); color: var(--text-2); }
+    .menu-row .ic svg { width: 14px; height: 14px; }
+    .menu-row .label { flex: 1; font-size: 12.5px; color: var(--text); font-weight: 500; }
+    .menu-row .chev { color: var(--text-3); }
+    .menu-row .chev svg { width: 14px; height: 14px; }
+
+    /* ======================== SECTIONS ======================== */
+    .section { padding: 100px 32px; position: relative; }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .section-eyebrow { font-size: 12px; letter-spacing: 0.32em; color: var(--gold-2); font-weight: 600; text-transform: uppercase; }
+    .section h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 500;
+      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.01em;
+      margin: 16px 0 18px;
+    }
+    .section h2 em { font-style: italic; color: var(--gold-2); font-weight: 400; }
+    .section p.kicker { color: var(--text-2); max-width: 640px; font-size: 16px; margin: 0; line-height: 1.7; }
+
+    /* Showcase strip */
+    .showcase { padding: 80px 0 100px; position: relative; }
+    .showcase-head { max-width: 1280px; margin: 0 auto 48px; padding: 0 32px; display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+    .showcase-head .right { display: flex; gap: 8px; }
+    .scroller {
+      position: relative;
+      display: flex; gap: 28px;
+      padding: 20px 32px 60px;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+    .scroller::-webkit-scrollbar { height: 6px; }
+    .scroller::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; }
+    .scroller .phone { flex-shrink: 0; scroll-snap-align: center; transform: none; }
+    .phone-card { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .phone-caption { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: var(--text); }
+    .phone-caption small { display: block; font-family: 'Inter', sans-serif; font-style: normal; font-size: 11px; color: var(--text-3); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 2px; font-weight: 600; }
+
+    .arrow-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--line-strong);
+      display: grid; place-items: center; color: var(--text);
+      transition: all .2s;
+    }
+    .arrow-btn:hover { background: var(--surface-2); border-color: var(--gold); color: var(--gold-2); }
+    .arrow-btn svg { width: 18px; height: 18px; }
+
+    /* Features grid */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .feature {
+      padding: 28px; border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--line);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: rgba(212,168,87,0.3); }
+    .feature .ic {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--gold-glass); border: 1px solid rgba(212,168,87,0.2);
+      display: grid; place-items: center; color: var(--gold-2);
+      margin-bottom: 22px;
+    }
+    .feature .ic svg { width: 22px; height: 22px; }
+    .feature h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; margin: 0 0 8px; }
+    .feature p { color: var(--text-2); font-size: 14px; margin: 0; line-height: 1.6; }
+
+    /* Tiers section */
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .tier {
+      padding: 32px 28px; border-radius: var(--radius-xl);
+      background: var(--surface); border: 1px solid var(--line);
+      position: relative; overflow: hidden;
+    }
+    .tier.featured {
+      background: linear-gradient(180deg, #1a1408, #0e0a04);
+      border-color: rgba(212,168,87,0.4);
+      box-shadow: var(--shadow-gold);
+    }
+    .tier .tier-pill {
+      display: inline-flex; padding: 4px 12px; border-radius: var(--radius-pill);
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;
+      background: var(--surface-2); color: var(--text-2);
+      margin-bottom: 16px;
+    }
+    .tier.featured .tier-pill { background: linear-gradient(135deg, var(--gold-2), var(--gold-3)); color: #1a1306; }
+    .tier h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 0 0 10px; }
+    .tier .price { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; line-height: 1; margin-bottom: 4px; }
+    .tier .price small { font-size: 14px; font-family: 'Inter'; color: var(--text-3); font-weight: 500; }
+    .tier .desc { color: var(--text-2); font-size: 13px; margin: 12px 0 24px; line-height: 1.6; }
+    .tier ul { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 12px; }
+    .tier li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--text-2); }
+    .tier li svg { width: 16px; height: 16px; color: var(--gold-2); flex-shrink: 0; margin-top: 2px; }
+    .tier .btn { width: 100%; padding: 14px; }
+
+    /* CTA */
+    .final-cta {
+      max-width: 1100px; margin: 80px auto;
+      padding: 64px 48px;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212,168,87,0.15), transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(142,111,163,0.1), transparent 50%),
+        linear-gradient(180deg, var(--surface), var(--bg-2));
+      border: 1px solid rgba(212,168,87,0.25);
+      text-align: center;
+    }
+    .final-cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4.4vw, 3.8rem); margin: 0 0 18px; line-height: 1.05; }
+    .final-cta p { color: var(--text-2); font-size: 16px; max-width: 540px; margin: 0 auto 32px; line-height: 1.6; }
+    .final-cta .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* Footer */
+    footer { padding: 40px 32px 60px; border-top: 1px solid var(--line); }
+    footer .inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
+    footer .links { display: flex; gap: 28px; }
+    footer .links a:hover { color: var(--gold-2); }
+
+    /* ======================== RESPONSIVE ======================== */
+    @media (max-width: 1100px) {
+      .features, .tiers { grid-template-columns: 1fr 1fr; }
+      .phone-side { display: none; }
+      .hero-inner { gap: 48px; }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-cta .btn-ghost { display: none; }
+      .hero { padding: 70px 22px 40px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 56px; }
+      .hero-visual { display: flex; justify-content: center; min-height: 700px; }
+      .phone-main { transform: none; }
+      .features, .tiers { grid-template-columns: 1fr; }
+      .section { padding: 70px 22px; }
+      .final-cta { padding: 44px 22px; }
+      .showcase-head { padding: 0 22px; }
+      .scroller { padding: 16px 22px 50px; gap: 18px; }
+    }
+    @media (max-width: 480px) {
+      .phone, .phone-main { width: 290px; height: 600px; }
+      .scroller .phone { width: 280px; height: 580px; }
     }
 
     /* Reduce motion */
     @media (prefers-reduced-motion: reduce) {
-      .float-card { animation: none; }
-      .btn { transition: none; }
+      * { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- Reusable SVG defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#8AA0DD"/>
+        <stop offset="100%" stop-color="#5468A8"/>
+      </linearGradient>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E8C77B"/>
+        <stop offset="100%" stop-color="#B98D3E"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ============== NAV ============== -->
   <header class="nav">
     <div class="nav-inner">
-      <a href="#" class="brand" aria-label="Taskly home">
-        <span class="brand-mark">T</span>
-        <span>Taskly</span>
+      <a href="#" class="brand" aria-label="EmpireFlow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21V8l9-5 9 5v13"/>
+            <path d="M9 21v-7h6v7"/>
+          </svg>
+        </span>
+        <span class="brand-name">Empire<b>FLOW</b></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
+        <a href="#showcase">App</a>
         <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#integrations">Integrations</a>
-        <a href="#docs">Docs</a>
+        <a href="#tiers">Membership</a>
+        <a href="#story">Philosophy</a>
       </nav>
 
       <div class="nav-cta">
-        <a href="#login" class="btn btn-ghost">Sign in</a>
-        <a href="#signup" class="btn btn-primary">Get started</a>
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-          <span></span>
-        </button>
+        <a href="#" class="btn btn-ghost">Sign in</a>
+        <a href="#" class="btn btn-primary">Begin Journey</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- ============== HERO ============== -->
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-inner">
-      <!-- Copy -->
       <div class="hero-copy">
-        <span class="badge">
-          <span class="badge-dot"></span>
-          New · AI task suggestions
-        </span>
+        <span class="eyebrow"><span class="dot"></span>Re-imagined for 2026</span>
 
         <h1 id="hero-title">
-          Manage tasks <span class="accent">without the chaos.</span>
+          Live like a <span class="serif italic gold-text">mogul.</span>
+          <span class="l2">Flow like a master.</span>
         </h1>
 
         <p class="lead">
-          Taskly brings projects, deadlines, and your team into one calm,
-          organized workspace — so you can ship work that matters, faster.
+          EmpireFlow is the quietly luxurious operating system for your life — calendar, wellness,
+          mindset and business intelligence, woven into a single ritual you'll actually keep.
         </p>
 
         <div class="hero-actions">
-          <a href="#signup" class="btn btn-primary">
-            Start free trial
-            <span aria-hidden="true">→</span>
+          <a href="#" class="btn btn-primary">
+            Activate Mogul Mode
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
-          <a href="#demo" class="btn btn-outline">
-            <span aria-hidden="true">▶</span>
-            Watch demo
+          <a href="#showcase" class="btn btn-outline">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg>
+            See the app
           </a>
         </div>
 
         <div class="trust">
           <div class="avatars" aria-hidden="true">
-            <span>JS</span><span>MA</span><span>RP</span><span>KL</span>
+            <span>JM</span><span>AR</span><span>KS</span><span>NL</span>
           </div>
           <div>
             <div class="stars" aria-hidden="true">★★★★★</div>
-            <div>Loved by <strong>12,000+</strong> teams worldwide</div>
+            <div>Trusted by <strong style="color:var(--text)">12,400+</strong> founders &amp; high-performers</div>
           </div>
         </div>
       </div>
 
-      <!-- Visual -->
+      <!-- Hero phone -->
       <div class="hero-visual" aria-hidden="true">
-        <div class="float-card float-1">
-          <div class="ic">✓</div>
-          <div>
-            <div class="label">Tasks done today</div>
-            <div class="value">+24 completed</div>
-          </div>
-        </div>
+        <div class="hero-phone-stage">
+          <div class="glow"></div>
 
-        <div class="board">
-          <div class="board-bar">
-            <span class="dot r"></span>
-            <span class="dot y"></span>
-            <span class="dot g"></span>
-            <span class="board-title">Sprint 14 · Product Launch</span>
-          </div>
-
-          <div class="board-body">
-            <!-- To Do -->
-            <div class="col">
-              <div class="col-head">
-                <span>To do</span>
-                <span class="col-count">3</span>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-design">Design</span>
-                <div class="card-title">Polish onboarding flow illustrations</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Apr 22</span></div>
-                  <div class="mini-avatars"><span>JS</span><span>MA</span></div>
+          <!-- Side phone left (Calendar) -->
+          <div class="phone phone-side phone-left">
+            <div class="phone-screen">
+              <div class="notch"></div>
+              <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+              <div class="scr scr-cal">
+                <div class="cal-head">
+                  <h2>March<small>2026 · Wed 12</small></h2>
                 </div>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-mkt">Marketing</span>
-                <div class="card-title">Draft launch announcement post</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Apr 24</span></div>
-                  <div class="mini-avatars"><span>RP</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- In Progress -->
-            <div class="col">
-              <div class="col-head">
-                <span>In progress</span>
-                <span class="col-count">2</span>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-dev">Engineering</span>
-                <div class="card-title">Build real-time sync for shared boards</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Today</span></div>
-                  <div class="mini-avatars"><span>JS</span><span>KL</span><span>MA</span></div>
-                </div>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-bug">Bug</span>
-                <div class="card-title">Fix drag-and-drop on Safari iOS</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Apr 20</span></div>
-                  <div class="mini-avatars"><span>KL</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Done -->
-            <div class="col col-hide-mobile">
-              <div class="col-head">
-                <span>Done</span>
-                <span class="col-count">5</span>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-dev">Engineering</span>
-                <div class="card-title">Set up CI/CD pipeline on staging</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check done">✓</span><span>Apr 18</span></div>
-                  <div class="mini-avatars"><span>JS</span></div>
-                </div>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-design">Design</span>
-                <div class="card-title">Finalize brand color tokens</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check done">✓</span><span>Apr 17</span></div>
-                  <div class="mini-avatars"><span>MA</span><span>RP</span></div>
+                <div class="week">
+                  <div class="day"><div class="d">M</div><div class="n">9</div></div>
+                  <div class="day"><div class="d">T</div><div class="n">10</div></div>
+                  <div class="day has-event"><div class="d">W</div><div class="n">11</div></div>
+                  <div class="day active has-event"><div class="d">T</div><div class="n">12</div></div>
+                  <div class="day has-event"><div class="d">F</div><div class="n">13</div></div>
+                  <div class="day"><div class="d">S</div><div class="n">14</div></div>
+                  <div class="day"><div class="d">S</div><div class="n">15</div></div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="float-card float-2">
-          <div class="ic">⚡</div>
-          <div>
-            <div class="label">Productivity</div>
-            <div class="value">+38% this week</div>
+          <!-- Main phone (Home) -->
+          <div class="phone phone-main">
+            <div class="phone-screen">
+              <div class="notch"></div>
+              <div class="status-bar">
+                <span>9:41</span>
+                <div class="status-icons">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 17h2v3H2zm4-3h2v6H6zm4-4h2v10h-2zm4-4h2v14h-2zm4-4h2v18h-2z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 6c3.79 0 7.17 2.13 8.82 5.5C19.17 14.87 15.79 17 12 17S4.83 14.87 3.18 11.5C4.83 8.13 8.21 6 12 6zm0-2C7 4 2.73 7.11 1 11.5 2.73 15.89 7 19 12 19s9.27-3.11 11-7.5C21.27 7.11 17 4 12 4z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2a2 2 0 012 2v8a2 2 0 01-2 2h-2v2H4V4h12v2zM6 6v12h8v-2h2V8h-2V6H6z"/></svg>
+                </div>
+              </div>
+
+              <div class="scr scr-home">
+                <div class="home-head">
+                  <div class="greet">
+                    <div class="avatar-ring"><div class="av-fallback">JM</div></div>
+                    <div class="greet-text">
+                      <div class="greet-line">Good morning</div>
+                      <div class="greet-name">John Merice</div>
+                    </div>
+                  </div>
+                  <button class="icon-btn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 003.4 0"/></svg>
+                    <span class="badge"></span>
+                  </button>
+                </div>
+
+                <div class="quote-card">
+                  <p>Discipline is the bridge between goals and accomplishment.</p>
+                  <div class="author">— JIM ROHN</div>
+                </div>
+
+                <div class="hero-card">
+                  <span class="pill">Today's flow</span>
+                  <h3>Three meetings, one workout, two wins.</h3>
+                  <div class="sub">Your day is curated for compound growth.</div>
+                  <div class="cta">
+                    <span>View Today's Brief</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </div>
+                </div>
+
+                <div class="row-2">
+                  <div class="stat-card">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14l-3-3"/></svg></div>
+                    <div class="label">Tasks</div>
+                    <div class="val">7<small>/12</small></div>
+                  </div>
+                  <div class="stat-card">
+                    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 8v6m10-10h-6M8 12H2"/><circle cx="12" cy="12" r="4"/></svg></div>
+                    <div class="label">Focus</div>
+                    <div class="val">3.4<small>hrs</small></div>
+                  </div>
+                </div>
+
+                <div class="priority">
+                  <div class="pri-head">
+                    <span class="t">Priority Tasks</span>
+                    <span class="more">3 of 5</span>
+                  </div>
+                  <div class="pri-item">
+                    <div class="pri-check done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="txt">
+                      <div class="name struck">Investor sync — Q2 deck</div>
+                      <div class="meta">Done · 8:30 AM</div>
+                    </div>
+                    <span class="pri-tag">DEAL</span>
+                  </div>
+                  <div class="pri-item">
+                    <div class="pri-check"></div>
+                    <div class="txt">
+                      <div class="name">Strategy call with Maya</div>
+                      <div class="meta">11:00 AM · Zoom</div>
+                    </div>
+                    <span class="pri-tag">FOCUS</span>
+                  </div>
+                  <div class="pri-item">
+                    <div class="pri-check"></div>
+                    <div class="txt">
+                      <div class="name">Strength training · upper body</div>
+                      <div class="meta">5:30 PM · The Studio</div>
+                    </div>
+                    <span class="pri-tag">BODY</span>
+                  </div>
+                </div>
+              </div>
+
+              <nav class="tabbar" aria-label="App tabs">
+                <button class="tab active">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></svg>
+                  Home
+                </button>
+                <button class="tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+                  Calendar
+                </button>
+                <div class="fab-wrap">
+                  <button class="fab" aria-label="Create">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                </div>
+                <button class="tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>
+                  Wellness
+                </button>
+                <button class="tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+                  Profile
+                </button>
+              </nav>
+
+              <div class="home-indicator"></div>
+            </div>
           </div>
+
+          <!-- Side phone right (Profile) -->
+          <div class="phone phone-side phone-right">
+            <div class="phone-screen">
+              <div class="notch"></div>
+              <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+              <div class="scr scr-prof">
+                <div class="prof-card">
+                  <div class="prof-avatar"><div>JM</div></div>
+                  <h3 class="prof-name">John Merice</h3>
+                  <div class="prof-email">john@empireflow.app</div>
+                  <span class="prof-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+                    Mogul Mode
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============== APP SHOWCASE ============== -->
+  <section class="showcase" id="showcase">
+    <div class="showcase-head">
+      <div>
+        <span class="section-eyebrow">The App</span>
+        <h2>Every screen, <em>composed</em>.</h2>
+      </div>
+      <div class="right">
+        <button class="arrow-btn" id="prevBtn" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="arrow-btn" id="nextBtn" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroller" id="scroller">
+
+      <!-- ONBOARDING -->
+      <div class="phone-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+            <div class="scr scr-onb">
+              <div class="onb-orbit"></div>
+              <div class="onb-coin">E</div>
+              <div class="onb-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg>
+              </div>
+              <div class="onb-eyebrow">Welcome</div>
+              <h2 class="onb-title">Build the <em>empire</em><br/>only you can.</h2>
+              <p class="onb-sub">Habits, calendar, wellness and AI-powered insights, distilled into a single quiet ritual.</p>
+
+              <div class="onb-dots"><span class="on"></span><span></span><span></span></div>
+              <a href="#" class="onb-cta">Continue</a>
+              <div class="onb-link">Already have an account? <b>Sign in</b></div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+        <div class="phone-caption">Welcome<small>01 · ONBOARDING</small></div>
+      </div>
+
+      <!-- HOME -->
+      <div class="phone-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+            <div class="scr scr-home">
+              <div class="home-head">
+                <div class="greet">
+                  <div class="avatar-ring"><div class="av-fallback">JM</div></div>
+                  <div class="greet-text">
+                    <div class="greet-line">Good morning</div>
+                    <div class="greet-name">John Merice</div>
+                  </div>
+                </div>
+                <button class="icon-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 003.4 0"/></svg>
+                  <span class="badge"></span>
+                </button>
+              </div>
+
+              <div class="quote-card">
+                <p>Discipline is the bridge between goals and accomplishment.</p>
+                <div class="author">— JIM ROHN</div>
+              </div>
+
+              <div class="hero-card">
+                <span class="pill">Today's flow</span>
+                <h3>Three meetings, one workout, two wins.</h3>
+                <div class="sub">Your day is curated for compound growth.</div>
+                <div class="cta"><span>View Today's Brief</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="stat-card">
+                  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                  <div class="label">Tasks</div>
+                  <div class="val">7<small>/12</small></div>
+                </div>
+                <div class="stat-card">
+                  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                  <div class="label">Focus</div>
+                  <div class="val">3.4<small>hrs</small></div>
+                </div>
+              </div>
+
+              <div class="priority">
+                <div class="pri-head"><span class="t">Priority Tasks</span><span class="more">3 of 5</span></div>
+                <div class="pri-item"><div class="pri-check done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="20 6 9 17 4 12"/></svg></div><div class="txt"><div class="name struck">Investor sync</div><div class="meta">Done · 8:30 AM</div></div><span class="pri-tag">DEAL</span></div>
+                <div class="pri-item"><div class="pri-check"></div><div class="txt"><div class="name">Strategy call · Maya</div><div class="meta">11:00 AM · Zoom</div></div><span class="pri-tag">FOCUS</span></div>
+                <div class="pri-item"><div class="pri-check"></div><div class="txt"><div class="name">Strength training</div><div class="meta">5:30 PM · The Studio</div></div><span class="pri-tag">BODY</span></div>
+              </div>
+            </div>
+
+            <nav class="tabbar">
+              <button class="tab active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></svg>
+                Home
+              </button>
+              <button class="tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+                Calendar
+              </button>
+              <div class="fab-wrap">
+                <button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <button class="tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>
+                Wellness
+              </button>
+              <button class="tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+                Profile
+              </button>
+            </nav>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+        <div class="phone-caption">Today<small>02 · HOME</small></div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="phone-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+            <div class="scr scr-cal">
+              <div class="cal-head">
+                <h2>March<small>2026 · Wed 12</small></h2>
+                <button class="icon-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+              </div>
+
+              <div class="week">
+                <div class="day"><div class="d">M</div><div class="n">9</div></div>
+                <div class="day"><div class="d">T</div><div class="n">10</div></div>
+                <div class="day has-event"><div class="d">W</div><div class="n">11</div></div>
+                <div class="day active has-event"><div class="d">T</div><div class="n">12</div></div>
+                <div class="day has-event"><div class="d">F</div><div class="n">13</div></div>
+                <div class="day"><div class="d">S</div><div class="n">14</div></div>
+                <div class="day"><div class="d">S</div><div class="n">15</div></div>
+              </div>
+
+              <div class="timeline">
+                <div class="t-row">
+                  <div class="time">8:30</div><div class="dot"></div>
+                  <div class="event-card">
+                    <div class="t-title">Investor sync — Series B</div>
+                    <div class="t-sub">Boardroom · 30 min</div>
+                    <div class="ev-attendees"><span>JM</span><span>AR</span><span>KS</span></div>
+                  </div>
+                </div>
+                <div class="t-row now">
+                  <div class="time">11:00</div><div class="dot"></div>
+                  <div class="event-card rose">
+                    <div class="t-title">Strategy with Maya</div>
+                    <div class="t-sub">Zoom · 45 min</div>
+                  </div>
+                </div>
+                <div class="t-row">
+                  <div class="time">14:00</div><div class="dot"></div>
+                  <div class="event-card sage">
+                    <div class="t-title">Deep work — Q2 roadmap</div>
+                    <div class="t-sub">Focus block · 2h</div>
+                  </div>
+                </div>
+                <div class="t-row">
+                  <div class="time">17:30</div><div class="dot"></div>
+                  <div class="event-card indigo">
+                    <div class="t-title">Strength training</div>
+                    <div class="t-sub">The Studio · 1h</div>
+                  </div>
+                </div>
+                <div class="t-row">
+                  <div class="time">20:00</div><div class="dot"></div>
+                  <div class="event-card plum">
+                    <div class="t-title">Dinner with Anya</div>
+                    <div class="t-sub">Le Bernardin · 2h</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="tabbar">
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></svg>Home</button>
+              <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Calendar</button>
+              <div class="fab-wrap"><button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>Wellness</button>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Profile</button>
+            </nav>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+        <div class="phone-caption">Calendar<small>03 · SCHEDULE</small></div>
+      </div>
+
+      <!-- WELLNESS BODY -->
+      <div class="phone-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+            <div class="scr scr-well">
+              <div class="cal-head">
+                <h2>Wellness<small>March 12 · Body</small></h2>
+                <button class="icon-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>
+                </button>
+              </div>
+
+              <div class="seg">
+                <button class="on">Body</button>
+                <button>Mind &amp; Soul</button>
+              </div>
+
+              <div class="water-card">
+                <div class="water-ring">
+                  <svg viewBox="0 0 80 80">
+                    <circle class="ring-bg" cx="40" cy="40" r="36"/>
+                    <circle class="ring-fg" cx="40" cy="40" r="36"/>
+                  </svg>
+                  <div class="center">75%</div>
+                </div>
+                <div class="water-info">
+                  <div class="label">Hydration</div>
+                  <h4>1.5 / 2.0 L</h4>
+                  <div class="water-pills">
+                    <span class="f">✓</span><span class="f">✓</span><span class="f">✓</span><span class="f">✓</span><span class="f">✓</span><span class="f">✓</span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="meal-card">
+                <div class="mc-head">
+                  <span class="t">Meals · 1,420 kcal</span>
+                  <span class="calo">/ 2,300</span>
+                </div>
+                <div class="meal-bar"></div>
+                <div class="meal-list">
+                  <div class="meal-row">
+                    <div class="meal-thumb">🥑</div>
+                    <div class="name">Avocado toast &amp; eggs<small>Breakfast · 8:15 AM</small></div>
+                    <div class="kcal">420</div>
+                  </div>
+                  <div class="meal-row">
+                    <div class="meal-thumb">🥗</div>
+                    <div class="name">Quinoa Buddha bowl<small>Lunch · 12:40 PM</small></div>
+                    <div class="kcal">580</div>
+                  </div>
+                  <div class="meal-row">
+                    <div class="meal-thumb">☕</div>
+                    <div class="name">Matcha &amp; almonds<small>Snack · 3:50 PM</small></div>
+                    <div class="kcal">220</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quick-grid">
+                <div class="quick-card">
+                  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/><circle cx="12" cy="12" r="10"/></svg></div>
+                  <div class="lbl">Workout</div>
+                  <div class="val">42<small> min</small></div>
+                </div>
+                <div class="quick-card sup">
+                  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5L7 17a4.95 4.95 0 11-7-7L3.5 6.5"/><path d="M13.5 10.5L17 7a4.95 4.95 0 117 7l-3.5 3.5"/></svg></div>
+                  <div class="lbl">Supplements</div>
+                  <div class="val">4<small>/5</small></div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="tabbar">
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></svg>Home</button>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Calendar</button>
+              <div class="fab-wrap"><button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+              <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>Wellness</button>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Profile</button>
+            </nav>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+        <div class="phone-caption">Body<small>04 · WELLNESS</small></div>
+      </div>
+
+      <!-- WELLNESS MIND -->
+      <div class="phone-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+            <div class="scr scr-well">
+              <div class="cal-head">
+                <h2>Wellness<small>March 12 · Mind</small></h2>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg></button>
+              </div>
+
+              <div class="seg">
+                <button>Body</button>
+                <button class="on">Mind &amp; Soul</button>
+              </div>
+
+              <div class="mind-hero">
+                <div class="sm">Today's mood</div>
+                <h3>You're feeling <em>focused</em></h3>
+                <p>Carry this clarity into your strategy block.</p>
+                <div class="mood-row">
+                  <div class="mood"><div class="e">😔</div><div class="l">Low</div></div>
+                  <div class="mood"><div class="e">😐</div><div class="l">Calm</div></div>
+                  <div class="mood on"><div class="e">🎯</div><div class="l">Focused</div></div>
+                  <div class="mood"><div class="e">😊</div><div class="l">Bright</div></div>
+                  <div class="mood"><div class="e">🔥</div><div class="l">Fired</div></div>
+                </div>
+              </div>
+
+              <div class="grat-card">
+                <div class="grat-head">
+                  <div class="t">Gratitude journal</div>
+                  <button class="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+                </div>
+                <div class="grat-list">
+                  <div class="grat-item"><div class="num">1</div><div class="txt">A clear morning to think — coffee, no notifications, just the page.</div></div>
+                  <div class="grat-item"><div class="num">2</div><div class="txt">My team trusted me with a hard call yesterday and we shipped.</div></div>
+                  <div class="grat-item"><div class="num">3</div><div class="txt">Anya laughing on the phone — that always resets me.</div></div>
+                </div>
+              </div>
+
+              <div class="wins-card">
+                <div class="t">3 Wins of the day</div>
+                <div class="wins-list">
+                  <div class="wins-row"><div class="ck on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="txt struck">Closed Series B intro</div></div>
+                  <div class="wins-row"><div class="ck on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="txt struck">45-min strength session</div></div>
+                  <div class="wins-row"><div class="ck"></div><div class="txt">Read 30 pages — Atomic Habits</div></div>
+                </div>
+              </div>
+            </div>
+
+            <nav class="tabbar">
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></svg>Home</button>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Calendar</button>
+              <div class="fab-wrap"><button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+              <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>Wellness</button>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Profile</button>
+            </nav>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+        <div class="phone-caption">Mind &amp; Soul<small>05 · WELLNESS</small></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="phone-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+            <div class="status-bar"><span>9:41</span><div class="status-icons"></div></div>
+            <div class="scr scr-prof">
+              <div class="prof-head">
+                <h2>Profile</h2>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+              </div>
+
+              <div class="prof-card">
+                <div class="prof-avatar"><div>JM</div></div>
+                <h3 class="prof-name">John Merice</h3>
+                <div class="prof-email">john@empireflow.app</div>
+                <span class="prof-badge">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+                  Mogul Mode · Active
+                </span>
+              </div>
+
+              <div class="ana-card">
+                <div class="ana-head">
+                  <div class="t">Empire Analytics</div>
+                  <span class="pill">This week</span>
+                </div>
+                <div class="ana-grid">
+                  <div class="ana-cell">
+                    <div class="lbl">Tasks closed</div>
+                    <div class="val gold">42<small> /50</small></div>
+                  </div>
+                  <div class="ana-cell">
+                    <div class="lbl">Meetings held</div>
+                    <div class="val sage">13</div>
+                  </div>
+                  <div class="ana-cell">
+                    <div class="lbl">Workout streak</div>
+                    <div class="val rose">5<small> days</small></div>
+                  </div>
+                  <div class="ana-cell">
+                    <div class="lbl">Avg mood</div>
+                    <div class="val indigo">Focused</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="menu-card">
+                <a href="#" class="menu-row">
+                  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></div>
+                  <div class="label">Personal information</div>
+                  <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+                </a>
+                <a href="#" class="menu-row">
+                  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg></div>
+                  <div class="label">Manage subscription</div>
+                  <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+                </a>
+                <a href="#" class="menu-row">
+                  <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+                  <div class="label">Help &amp; support</div>
+                  <div class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+                </a>
+              </div>
+            </div>
+
+            <nav class="tabbar">
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></svg>Home</button>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Calendar</button>
+              <div class="fab-wrap"><button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+              <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>Wellness</button>
+              <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Profile</button>
+            </nav>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+        <div class="phone-caption">Profile<small>06 · YOU</small></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============== FEATURES ============== -->
+  <section class="section" id="features">
+    <div class="section-inner">
+      <span class="section-eyebrow">Features</span>
+      <h2>Designed for those who <em>compound</em>.</h2>
+      <p class="kicker">Every screen earns its place. Nothing flashy, nothing loud — just a quiet system that makes your best day repeatable.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+          </div>
+          <h3>Curated Calendar</h3>
+          <p>An editorial layout for your day. Time, intention and people, beautifully composed instead of crammed.</p>
+        </div>
+        <div class="feature">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.65A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>
+          </div>
+          <h3>Whole-Body Wellness</h3>
+          <p>Hydration, meals, supplements and movement — tracked with AI that recognises your plate and hands you back time.</p>
+        </div>
+        <div class="feature">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Mind &amp; Soul Rituals</h3>
+          <p>Mood tracking, gratitude journal and the daily 3-Wins practice — small inputs, generational outputs.</p>
+        </div>
+        <div class="feature">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-7"/></svg>
+          </div>
+          <h3>Empire Analytics</h3>
+          <p>See the operator behind the day. Tasks closed, meetings held, calorie averages, focus streaks — all in one quiet dashboard.</p>
+        </div>
+        <div class="feature">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg>
+          </div>
+          <h3>AI Concierge</h3>
+          <p>Snap a meal, dictate a thought, ask for a brief — your assistant turns ambient inputs into structure on the fly.</p>
+        </div>
+        <div class="feature">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <h3>Mogul Mode</h3>
+          <p>Unlock business intelligence: deal trackers, investor briefs, weekly debriefs and a private founder community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TIERS ============== -->
+  <section class="section" id="tiers" style="padding-top: 0;">
+    <div class="section-inner">
+      <span class="section-eyebrow">Membership</span>
+      <h2>Three doors. <em>One empire.</em></h2>
+      <p class="kicker">Start free. Move when the work demands it. Cancel any time — the rituals stay yours.</p>
+
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-pill">Explorer</div>
+          <h3>Basic</h3>
+          <div class="price">$0<small>/mo</small></div>
+          <p class="desc">Begin the practice. Calendar, tasks and wellness essentials, free forever.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Daily home brief</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Calendar &amp; tasks</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Hydration &amp; meals</li>
+          </ul>
+          <a href="#" class="btn btn-outline">Begin free</a>
+        </div>
+
+        <div class="tier featured">
+          <div class="tier-pill">Most chosen</div>
+          <h3>Mogul</h3>
+          <div class="price">$24<small>/mo</small></div>
+          <p class="desc">The full ritual. AI-powered logging, advanced analytics and the gold-tier visual language.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in Explorer</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>AI meal &amp; brief concierge</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Empire analytics suite</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mind &amp; Soul rituals</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Activate Mogul</a>
+        </div>
+
+        <div class="tier">
+          <div class="tier-pill">Inner Circle</div>
+          <h3>Dynasty</h3>
+          <div class="price">$96<small>/mo</small></div>
+          <p class="desc">For founders building something that outlives them. White-glove + private community.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in Mogul</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1:1 quarterly debrief</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Founder community</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Concierge onboarding</li>
+          </ul>
+          <a href="#" class="btn btn-outline">Apply to join</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== STORY ============== -->
+  <section class="section" id="story" style="padding-top: 0;">
+    <div class="section-inner">
+      <div class="final-cta">
+        <span class="section-eyebrow">Philosophy</span>
+        <h2>The quietest tools <em>compound the loudest.</em></h2>
+        <p>EmpireFlow is not another productivity app. It is a slow, intentional ritual — designed in the language of fine craft, not dopamine. Open it once a day. Let it work for years.</p>
+        <div class="actions">
+          <a href="#" class="btn btn-primary">
+            Activate Mogul Mode
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#showcase" class="btn btn-outline">Tour the app</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <div class="brand" style="font-size: 14px;">
+        <span class="brand-mark" style="width:30px;height:30px;border-radius:8px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg>
+        </span>
+        <span class="brand-name" style="font-size: 18px;">Empire<b style="font-size:13px;">FLOW</b></span>
+      </div>
+      <div class="links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>© 2026 EmpireFlow. Crafted in quiet.</div>
+    </div>
+  </footer>
+
   <script>
-    // Minimal mobile menu toggle (visual only)
-    const toggle = document.querySelector('.nav-toggle');
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!expanded));
-      });
+    // Showcase scroller arrows
+    const scroller = document.getElementById('scroller');
+    const prev = document.getElementById('prevBtn');
+    const next = document.getElementById('nextBtn');
+    const step = () => Math.min(scroller.clientWidth * 0.8, 380);
+    if (prev && next && scroller) {
+      prev.addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => scroller.scrollBy({ left:  step(), behavior: 'smooth' }));
     }
   </script>
 </body>
