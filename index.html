@@ -3,686 +3,547 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taskly — Task Management, Simplified</title>
+  <title>Ayra Fusion Labs — AI Engineering for Production</title>
+  <meta name="description" content="We engineer intelligent systems for production. From RAG pipelines to autonomous agents — AI that runs reliably at scale, not demos that fall apart in week two." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0b0f1a;
-      --bg-soft: #111729;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-soft: #475569;
-      --muted: #94a3b8;
-      --border: #e2e8f0;
-      --primary: #6366f1;
-      --primary-600: #4f46e5;
-      --primary-50: #eef2ff;
-      --accent: #22d3ee;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --shadow-lg: 0 20px 50px -20px rgba(15, 23, 42, 0.25);
-      --shadow-md: 0 10px 25px -10px rgba(15, 23, 42, 0.15);
-      --radius-lg: 20px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-    }
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--text);
-      background: #fbfbff;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { text-decoration: none; color: inherit; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
-
-    /* ---------- Navigation ---------- */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: saturate(180%) blur(12px);
-      -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.01em;
-    }
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 15px;
-      color: var(--text-soft);
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-ghost { color: var(--text); }
-    .btn-ghost:hover { background: #f1f5f9; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 8px 18px -8px rgba(99, 102, 241, 0.6);
-    }
-    .btn-primary:hover { background: var(--primary-600); transform: translateY(-1px); }
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: #cbd5e1; background: #f8fafc; }
-
-    .nav-toggle {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    .nav-toggle span {
-      display: block;
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-      position: relative;
-    }
-    .nav-toggle span::before,
-    .nav-toggle span::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-    }
-    .nav-toggle span::before { top: -6px; }
-    .nav-toggle span::after { top: 6px; }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 80px 24px 96px;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: -40% -20% auto auto;
-      width: 720px;
-      height: 720px;
-      background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.18), transparent 60%);
-      filter: blur(20px);
-      z-index: 0;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -30%;
-      left: -10%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.15), transparent 60%);
-      filter: blur(20px);
-      z-index: 0;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--primary-50);
-      color: var(--primary-600);
-      font-size: 13px;
-      font-weight: 600;
-      border: 1px solid #e0e7ff;
-    }
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    }
-
-    .hero h1 {
-      margin: 20px 0 18px;
-      font-size: clamp(2rem, 4.5vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      font-weight: 800;
-    }
-    .hero h1 .accent {
-      background: linear-gradient(120deg, var(--primary) 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero p.lead {
-      margin: 0 0 28px;
-      font-size: clamp(1rem, 1.4vw, 1.125rem);
-      color: var(--text-soft);
-      max-width: 560px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .hero-actions .btn { padding: 14px 22px; font-size: 16px; }
-
-    .trust {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .avatars {
-      display: flex;
-    }
-    .avatars span {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      margin-left: -8px;
-      background: linear-gradient(135deg, #c7d2fe, #a5f3fc);
-      display: grid;
-      place-items: center;
-      color: var(--primary-600);
-      font-weight: 700;
-      font-size: 12px;
-    }
-    .avatars span:first-child { margin-left: 0; }
-    .stars { color: var(--warning); letter-spacing: 2px; }
-
-    /* ---------- Hero visual (mock app) ---------- */
-    .hero-visual {
-      position: relative;
-      perspective: 1600px;
-    }
-    .board {
-      background: #fff;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      transform: rotateY(-6deg) rotateX(4deg);
-      transform-origin: center;
-    }
-    .board-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      background: #fafbff;
-    }
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #cbd5e1;
-    }
-    .dot.r { background: #fb7185; }
-    .dot.y { background: #fbbf24; }
-    .dot.g { background: #34d399; }
-    .board-title {
-      margin-left: 12px;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .board-body {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      padding: 18px;
-      background: linear-gradient(180deg, #ffffff, #f8fafc);
-    }
-    .col {
-      background: #f1f5f9;
-      border-radius: var(--radius-md);
-      padding: 12px;
-      min-height: 280px;
-    }
-    .col-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .col-count {
-      background: #fff;
-      color: var(--text-soft);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .card {
-      background: #fff;
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-      border: 1px solid #eef2f7;
-    }
-    .card-tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .tag-design { background: #ede9fe; color: #6d28d9; }
-    .tag-dev    { background: #cffafe; color: #0e7490; }
-    .tag-mkt    { background: #fef3c7; color: #92400e; }
-    .tag-bug    { background: #fee2e2; color: #b91c1c; }
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-    }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .meta-left { display: flex; align-items: center; gap: 8px; }
-    .check {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      border: 1.5px solid var(--border);
-      display: inline-grid;
-      place-items: center;
-      color: transparent;
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-    .check.done {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-    }
-    .mini-avatars { display: flex; }
-    .mini-avatars span {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      margin-left: -6px;
-      font-size: 9px;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 700;
-    }
-    .mini-avatars span:nth-child(1) { background: #6366f1; margin-left: 0; }
-    .mini-avatars span:nth-child(2) { background: #22d3ee; }
-    .mini-avatars span:nth-child(3) { background: #f59e0b; }
-
-    /* Floating stat cards */
-    .float-card {
-      position: absolute;
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      animation: float 5s ease-in-out infinite;
-    }
-    .float-card .ic {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .float-card .label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .float-card .value {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .float-1 {
-      top: 8%;
-      left: -6%;
-      animation-delay: 0s;
-    }
-    .float-1 .ic { background: #dcfce7; color: #16a34a; }
-    .float-2 {
-      bottom: 10%;
-      right: -4%;
-      animation-delay: 1.5s;
-    }
-    .float-2 .ic { background: #ede9fe; color: #7c3aed; }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(-10px); }
-    }
-
-    /* ---------- Tablet ---------- */
-    @media (max-width: 1024px) {
-      .hero { padding: 64px 24px 80px; }
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 56px;
-      }
-      .hero p.lead { max-width: none; }
-      .board { transform: none; max-width: 640px; margin: 0 auto; }
-      .float-1 { left: 0; }
-      .float-2 { right: 0; }
-      .nav-links { gap: 22px; }
-    }
-
-    /* ---------- Mobile ---------- */
-    @media (max-width: 720px) {
-      .nav-inner { padding: 14px 20px; }
-      .nav-links, .nav-cta .btn-ghost { display: none; }
-      .nav-toggle { display: inline-flex; }
-
-      .hero { padding: 48px 20px 64px; }
-      .hero-inner { gap: 44px; }
-
-      .hero-actions { flex-direction: column; align-items: stretch; }
-      .hero-actions .btn { width: 100%; }
-
-      .board-body {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 14px;
-      }
-      .col { min-height: auto; }
-      .col-hide-mobile { display: none; }
-
-      .float-1 { top: -14px; left: 8px; padding: 8px 10px; }
-      .float-1 .ic { width: 30px; height: 30px; }
-      .float-2 { bottom: -14px; right: 8px; padding: 8px 10px; }
-      .float-2 .ic { width: 30px; height: 30px; }
-
-      .trust { font-size: 13px; gap: 10px; }
-    }
-
-    @media (max-width: 380px) {
-      .float-1, .float-2 { display: none; }
-    }
-
-    /* Reduce motion */
-    @media (prefers-reduced-motion: reduce) {
-      .float-card { animation: none; }
-      .btn { transition: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-ring"></span>
+    <span class="cursor-label"></span>
+  </div>
 
-  <!-- Navigation -->
-  <header class="nav">
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
     <div class="nav-inner">
-      <a href="#" class="brand" aria-label="Taskly home">
-        <span class="brand-mark">T</span>
-        <span>Taskly</span>
+      <a href="#top" class="brand" data-cursor="home" aria-label="Ayra Fusion Labs — home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-mark-glyph"></span>
+        </span>
+        <span class="brand-name">Ayra<span class="brand-name-soft">Fusion</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#integrations">Integrations</a>
-        <a href="#docs">Docs</a>
+        <button class="nav-link" data-mega="platform" aria-expanded="false">Platform</button>
+        <a href="#capabilities" class="nav-link">Solutions</a>
+        <a href="#work" class="nav-link">Case Studies</a>
+        <a href="#stack" class="nav-link">Resources</a>
+        <a href="#quote" class="nav-link">Company</a>
       </nav>
 
       <div class="nav-cta">
-        <a href="#login" class="btn btn-ghost">Sign in</a>
-        <a href="#signup" class="btn btn-primary">Get started</a>
+        <a href="#contact" class="nav-signin" data-cursor="sign in">Sign in</a>
+        <a href="#contact" class="btn btn-primary btn-pill" data-cursor="let's talk">Book a demo</a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
           <span></span>
         </button>
       </div>
     </div>
-  </header>
 
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-inner">
-      <!-- Copy -->
-      <div class="hero-copy">
-        <span class="badge">
-          <span class="badge-dot"></span>
-          New · AI task suggestions
-        </span>
-
-        <h1 id="hero-title">
-          Manage tasks <span class="accent">without the chaos.</span>
-        </h1>
-
-        <p class="lead">
-          Taskly brings projects, deadlines, and your team into one calm,
-          organized workspace — so you can ship work that matters, faster.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#signup" class="btn btn-primary">
-            Start free trial
-            <span aria-hidden="true">→</span>
-          </a>
-          <a href="#demo" class="btn btn-outline">
-            <span aria-hidden="true">▶</span>
-            Watch demo
-          </a>
-        </div>
-
-        <div class="trust">
-          <div class="avatars" aria-hidden="true">
-            <span>JS</span><span>MA</span><span>RP</span><span>KL</span>
-          </div>
-          <div>
-            <div class="stars" aria-hidden="true">★★★★★</div>
-            <div>Loved by <strong>12,000+</strong> teams worldwide</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Visual -->
-      <div class="hero-visual" aria-hidden="true">
-        <div class="float-card float-1">
-          <div class="ic">✓</div>
-          <div>
-            <div class="label">Tasks done today</div>
-            <div class="value">+24 completed</div>
-          </div>
-        </div>
-
-        <div class="board">
-          <div class="board-bar">
-            <span class="dot r"></span>
-            <span class="dot y"></span>
-            <span class="dot g"></span>
-            <span class="board-title">Sprint 14 · Product Launch</span>
-          </div>
-
-          <div class="board-body">
-            <!-- To Do -->
-            <div class="col">
-              <div class="col-head">
-                <span>To do</span>
-                <span class="col-count">3</span>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-design">Design</span>
-                <div class="card-title">Polish onboarding flow illustrations</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Apr 22</span></div>
-                  <div class="mini-avatars"><span>JS</span><span>MA</span></div>
-                </div>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-mkt">Marketing</span>
-                <div class="card-title">Draft launch announcement post</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Apr 24</span></div>
-                  <div class="mini-avatars"><span>RP</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- In Progress -->
-            <div class="col">
-              <div class="col-head">
-                <span>In progress</span>
-                <span class="col-count">2</span>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-dev">Engineering</span>
-                <div class="card-title">Build real-time sync for shared boards</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Today</span></div>
-                  <div class="mini-avatars"><span>JS</span><span>KL</span><span>MA</span></div>
-                </div>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-bug">Bug</span>
-                <div class="card-title">Fix drag-and-drop on Safari iOS</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check"></span><span>Apr 20</span></div>
-                  <div class="mini-avatars"><span>KL</span></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Done -->
-            <div class="col col-hide-mobile">
-              <div class="col-head">
-                <span>Done</span>
-                <span class="col-count">5</span>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-dev">Engineering</span>
-                <div class="card-title">Set up CI/CD pipeline on staging</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check done">✓</span><span>Apr 18</span></div>
-                  <div class="mini-avatars"><span>JS</span></div>
-                </div>
-              </div>
-              <div class="card">
-                <span class="card-tag tag-design">Design</span>
-                <div class="card-title">Finalize brand color tokens</div>
-                <div class="card-meta">
-                  <div class="meta-left"><span class="check done">✓</span><span>Apr 17</span></div>
-                  <div class="mini-avatars"><span>MA</span><span>RP</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="float-card float-2">
-          <div class="ic">⚡</div>
-          <div>
-            <div class="label">Productivity</div>
-            <div class="value">+38% this week</div>
-          </div>
-        </div>
+    <!-- Mega menu -->
+    <div class="mega" id="mega-platform" role="region" aria-label="Platform">
+      <div class="mega-inner">
+        <a class="mega-item" href="#capabilities">
+          <span class="mega-ic">{ }</span>
+          <span class="mega-body">
+            <span class="mega-title">LLM Engineering</span>
+            <span class="mega-desc">Fine-tuning, eval harnesses, and serving for production models.</span>
+          </span>
+        </a>
+        <a class="mega-item" href="#capabilities">
+          <span class="mega-ic">⬡</span>
+          <span class="mega-body">
+            <span class="mega-title">AI Agents</span>
+            <span class="mega-desc">Tool-using, multi-agent systems with guardrails and tracing.</span>
+          </span>
+        </a>
+        <a class="mega-item" href="#capabilities">
+          <span class="mega-ic">⌕</span>
+          <span class="mega-body">
+            <span class="mega-title">RAG &amp; Search</span>
+            <span class="mega-desc">Hybrid retrieval, re-ranking, and grounded generation.</span>
+          </span>
+        </a>
+        <a class="mega-item" href="#capabilities">
+          <span class="mega-ic">⟁</span>
+          <span class="mega-body">
+            <span class="mega-title">MLOps</span>
+            <span class="mega-desc">Infra, CI, observability, and drift monitoring at scale.</span>
+          </span>
+        </a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <script>
-    // Minimal mobile menu toggle (visual only)
-    const toggle = document.querySelector('.nav-toggle');
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!expanded));
-      });
-    }
-  </script>
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#capabilities">Platform</a>
+      <a href="#capabilities">Solutions</a>
+      <a href="#work">Case Studies</a>
+      <a href="#stack">Resources</a>
+      <a href="#quote">Company</a>
+      <a href="#contact" class="btn btn-primary btn-pill">Book a demo</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-lattice" id="hero-lattice" aria-hidden="true"></canvas>
+      <div class="hero-grad" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <span class="eyebrow hero-eyebrow reveal">
+          <span class="pulse-dot"></span> AI ENGINEERING — IN PRODUCTION
+        </span>
+
+        <h1 id="hero-title" class="hero-title">
+          <span class="line"><span class="word">We</span> <span class="word">engineer</span></span>
+          <span class="line"><span class="word word-italic">intelligent</span> <span class="word">systems</span></span>
+          <span class="line"><span class="word">for</span> <span class="word">production.</span></span>
+        </h1>
+
+        <p class="hero-sub reveal">
+          From RAG pipelines to autonomous agents — we ship AI that runs reliably
+          at scale, not demos that fall apart in week two.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#contact" class="btn btn-primary" data-cursor="let's talk">
+            Book a discovery call <span aria-hidden="true">→</span>
+          </a>
+          <a href="#work" class="btn btn-ghost" data-cursor="explore">
+            See our work <span aria-hidden="true">↘</span>
+          </a>
+        </div>
+
+        <div class="ticker reveal" aria-hidden="true">
+          <div class="ticker-track">
+            <span class="ticker-item">&gt; deploying rag-v3 to prod</span>
+            <span class="ticker-item">&gt; 99.94% uptime</span>
+            <span class="ticker-item">&gt; 47ms p95 latency</span>
+            <span class="ticker-item">&gt; eval suite green</span>
+            <span class="ticker-item">&gt; agent run #18402 ok</span>
+            <span class="ticker-item">&gt; deploying rag-v3 to prod</span>
+            <span class="ticker-item">&gt; 99.94% uptime</span>
+            <span class="ticker-item">&gt; 47ms p95 latency</span>
+            <span class="ticker-item">&gt; eval suite green</span>
+            <span class="ticker-item">&gt; agent run #18402 ok</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST MARQUEE ============ -->
+    <section class="marquee-section" aria-label="Trusted by">
+      <p class="marquee-label eyebrow">Trusted by teams shipping AI at scale</p>
+      <div class="marquee" data-dir="left">
+        <div class="marquee-track" id="marquee-a"></div>
+      </div>
+      <div class="marquee" data-dir="right">
+        <div class="marquee-track" id="marquee-b"></div>
+      </div>
+    </section>
+
+    <!-- ============ CAPABILITIES ============ -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 — CAPABILITIES</span>
+          <h2 class="section-title">Full-stack AI engineering, <span class="italic">end to end.</span></h2>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card reveal" data-cap="llm">
+            <div class="cap-mesh" aria-hidden="true"></div>
+            <div class="cap-content">
+              <span class="cap-file mono">LLM_ENGINEERING.ts</span>
+              <h3 class="cap-title">LLM Engineering &amp; Fine-tuning</h3>
+              <p class="cap-desc">Adapt frontier and open models to your domain with eval-driven fine-tuning, distillation, and structured output.</p>
+              <div class="cap-anim cap-anim-type" aria-hidden="true">
+                <span class="mono cap-typed"></span><span class="cap-caret"></span>
+              </div>
+              <div class="chips">
+                <span class="chip">OpenAI</span><span class="chip">Anthropic</span><span class="chip">Llama</span><span class="chip">vLLM</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-card reveal" data-cap="rag">
+            <div class="cap-mesh" aria-hidden="true"></div>
+            <div class="cap-content">
+              <span class="cap-file mono">RAG_SEARCH.ts</span>
+              <h3 class="cap-title">RAG &amp; Semantic Search</h3>
+              <p class="cap-desc">Hybrid retrieval, re-ranking, and grounded generation that cites its sources and stays current.</p>
+              <div class="cap-anim" aria-hidden="true">
+                <div class="vectors" id="vectors">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="chips">
+                <span class="chip">Pinecone</span><span class="chip">pgvector</span><span class="chip">Cohere</span><span class="chip">BM25</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-card reveal" data-cap="agents">
+            <div class="cap-mesh" aria-hidden="true"></div>
+            <div class="cap-content">
+              <span class="cap-file mono">AGENTS.ts</span>
+              <h3 class="cap-title">AI Agents &amp; Multi-Agent Systems</h3>
+              <p class="cap-desc">Tool-using agents with planning, guardrails, and full tracing — orchestrated to do real work.</p>
+              <div class="cap-anim" aria-hidden="true">
+                <svg class="dag" viewBox="0 0 220 70" preserveAspectRatio="xMidYMid meet">
+                  <line class="dag-edge" x1="38" y1="35" x2="110" y2="35" />
+                  <line class="dag-edge" x2="182" y2="35" x1="110" y1="35" />
+                  <circle class="dag-node n1" cx="38" cy="35" r="11" />
+                  <circle class="dag-node n2" cx="110" cy="35" r="11" />
+                  <circle class="dag-node n3" cx="182" cy="35" r="11" />
+                </svg>
+              </div>
+              <div class="chips">
+                <span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">Tools</span><span class="chip">Tracing</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap-card reveal" data-cap="mlops">
+            <div class="cap-mesh" aria-hidden="true"></div>
+            <div class="cap-content">
+              <span class="cap-file mono">MLOPS.ts</span>
+              <h3 class="cap-title">MLOps &amp; AI Infrastructure</h3>
+              <p class="cap-desc">Serving, autoscaling, CI, and observability so models stay fast, cheap, and reliable in prod.</p>
+              <div class="cap-anim cap-anim-term" aria-hidden="true">
+                <div class="term mono">
+                  <div class="term-line"><span class="term-prompt">$</span> kubectl get pods</div>
+                  <div class="term-out" id="term-out"></div>
+                </div>
+              </div>
+              <div class="chips">
+                <span class="chip">Kubernetes</span><span class="chip">Ray</span><span class="chip">Triton</span><span class="chip">Grafana</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE DEMO STRIP ============ -->
+    <section class="demo" id="demo" aria-label="Live demo">
+      <div class="demo-sticky">
+        <div class="container demo-stage">
+          <div class="demo-meta">
+            <span class="eyebrow" id="demo-phase-label">LIVE — LLM COMPLETION</span>
+            <div class="demo-progress"><span class="demo-progress-bar" id="demo-progress"></span></div>
+          </div>
+          <div class="demo-window">
+            <div class="demo-bar mono">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="demo-bar-title" id="demo-bar-title">~/ayra/playground</span>
+            </div>
+            <div class="demo-body mono" id="demo-body"></div>
+          </div>
+          <p class="demo-caption">Scroll — this is rendered character by character, not a video.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 — ENGAGEMENT</span>
+          <h2 class="section-title">From kickoff to production in <span class="italic">measured sprints.</span></h2>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <svg class="timeline-line" preserveAspectRatio="none" viewBox="0 0 1000 4" aria-hidden="true">
+            <line x1="0" y1="2" x2="1000" y2="2" class="tl-bg" />
+            <line x1="0" y1="2" x2="1000" y2="2" class="tl-fg" id="tl-fg" />
+          </svg>
+          <div class="timeline-steps">
+            <article class="step reveal">
+              <span class="step-num mono">01</span>
+              <h3 class="step-title">Discovery</h3>
+              <span class="step-dur mono">1 week</span>
+              <p class="step-body">Outcomes, constraints, and a data audit. We map what success looks like before writing code.</p>
+              <button class="step-toggle" aria-expanded="false">Deliverables <span aria-hidden="true">↘</span></button>
+              <div class="step-extra"><ul><li>Problem brief</li><li>Data audit</li><li>Success metrics</li></ul></div>
+            </article>
+            <article class="step reveal">
+              <span class="step-num mono">02</span>
+              <h3 class="step-title">Prototype</h3>
+              <span class="step-dur mono">2–3 weeks</span>
+              <p class="step-body">A working slice with an eval harness and baseline metrics — proof the approach holds.</p>
+              <button class="step-toggle" aria-expanded="false">Deliverables <span aria-hidden="true">↘</span></button>
+              <div class="step-extra"><ul><li>Working demo</li><li>Eval harness</li><li>Baseline report</li></ul></div>
+            </article>
+            <article class="step reveal">
+              <span class="step-num mono">03</span>
+              <h3 class="step-title">Productionize</h3>
+              <span class="step-dur mono">6–10 weeks</span>
+              <p class="step-body">Hardening, infrastructure, observability, and CI — built to survive real traffic.</p>
+              <button class="step-toggle" aria-expanded="false">Deliverables <span aria-hidden="true">↘</span></button>
+              <div class="step-extra"><ul><li>Serving infra</li><li>Observability</li><li>CI/CD pipeline</li></ul></div>
+            </article>
+            <article class="step reveal">
+              <span class="step-num mono">04</span>
+              <h3 class="step-title">Operate</h3>
+              <span class="step-dur mono">Ongoing</span>
+              <p class="step-body">SLOs, drift monitoring, and model refresh. We keep it reliable as the world changes.</p>
+              <button class="step-toggle" aria-expanded="false">Deliverables <span aria-hidden="true">↘</span></button>
+              <div class="step-extra"><ul><li>SLO dashboards</li><li>Drift alerts</li><li>Model refresh</li></ul></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ METRICS ============ -->
+    <section class="metrics" aria-label="Metrics" id="metrics">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric reveal">
+            <span class="metric-num" data-target="98.7" data-suffix="%" data-decimals="1">0</span>
+            <span class="metric-label mono">eval pass rate</span>
+          </div>
+          <div class="metric reveal">
+            <span class="metric-num" data-target="47" data-suffix="ms">0</span>
+            <span class="metric-label mono">p95 latency in prod</span>
+          </div>
+          <div class="metric reveal">
+            <span class="metric-num" data-target="6" data-suffix="M+">0</span>
+            <span class="metric-label mono">daily reqs served</span>
+          </div>
+          <div class="metric reveal">
+            <span class="metric-num" data-target="16" data-suffix=" yrs">0</span>
+            <span class="metric-label mono">shipping software</span>
+          </div>
+        </div>
+        <p class="metrics-foot mono reveal">&gt; updated 2 minutes ago</p>
+      </div>
+    </section>
+
+    <!-- ============ INDUSTRIES ============ -->
+    <section class="section" id="industries">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 — INDUSTRIES</span>
+          <h2 class="section-title">Where our AI is <span class="italic">in production.</span></h2>
+        </div>
+
+        <div class="bento">
+          <a class="tile tile-lg reveal" data-grad="a" href="#contact"><span class="tile-tag mono">FIN</span><span class="tile-name">Finance</span></a>
+          <a class="tile reveal" data-grad="b" href="#contact"><span class="tile-tag mono">HLT</span><span class="tile-name">Healthcare</span></a>
+          <a class="tile reveal" data-grad="c" href="#contact"><span class="tile-tag mono">RTL</span><span class="tile-name">Retail</span></a>
+          <a class="tile reveal" data-grad="d" href="#contact"><span class="tile-tag mono">MFG</span><span class="tile-name">Manufacturing</span></a>
+          <a class="tile tile-wide reveal" data-grad="e" href="#contact"><span class="tile-tag mono">LGL</span><span class="tile-name">Legal</span></a>
+          <a class="tile reveal" data-grad="f" href="#contact"><span class="tile-tag mono">LOG</span><span class="tile-name">Logistics</span></a>
+          <a class="tile reveal" data-grad="g" href="#contact"><span class="tile-tag mono">EDU</span><span class="tile-name">Education</span></a>
+          <a class="tile reveal" data-grad="h" href="#contact"><span class="tile-tag mono">RE</span><span class="tile-name">Real Estate</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE STUDIES ============ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 — WORK</span>
+          <h2 class="section-title">Outcomes, <span class="italic">not screenshots.</span></h2>
+        </div>
+      </div>
+      <div class="cases" id="cases">
+        <article class="case reveal">
+          <div class="case-top case-top-1" aria-hidden="true"><div class="case-viz"></div></div>
+          <div class="case-bottom">
+            <div class="case-meta"><span class="case-client">Northwind Bank</span><span class="case-ind mono">FINANCE</span></div>
+            <p class="case-metric">−73<span class="case-metric-unit">% tickets</span></p>
+            <p class="case-desc">A grounded support agent that resolves account questions before they reach a human.</p>
+            <span class="case-link" data-cursor="read">Read case study →</span>
+          </div>
+        </article>
+        <article class="case reveal">
+          <div class="case-top case-top-2" aria-hidden="true"><div class="case-viz"></div></div>
+          <div class="case-bottom">
+            <div class="case-meta"><span class="case-client">Meridian Health</span><span class="case-ind mono">HEALTHCARE</span></div>
+            <p class="case-metric">3.2<span class="case-metric-unit">× faster triage</span></p>
+            <p class="case-desc">Clinical intake summarization that routes cases with citations clinicians can verify.</p>
+            <span class="case-link" data-cursor="read">Read case study →</span>
+          </div>
+        </article>
+        <article class="case reveal">
+          <div class="case-top case-top-3" aria-hidden="true"><div class="case-viz"></div></div>
+          <div class="case-bottom">
+            <div class="case-meta"><span class="case-client">Lex &amp; Quill</span><span class="case-ind mono">LEGAL</span></div>
+            <p class="case-metric">91<span class="case-metric-unit">% extraction</span></p>
+            <p class="case-desc">Contract clause extraction with human-in-the-loop review and full audit trails.</p>
+            <span class="case-link" data-cursor="read">Read case study →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TECH CONSTELLATION ============ -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 — STACK</span>
+          <h2 class="section-title">The tools we trust <span class="italic">in production.</span></h2>
+        </div>
+        <div class="constellation reveal" id="constellation">
+          <svg class="constellation-lines" id="constellation-lines" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <!-- nodes injected by JS for positioning, but seeded here for no-JS fallback -->
+        </div>
+        <div class="constellation-legend mono reveal">
+          <span><i class="lg lg-models"></i>Models</span>
+          <span><i class="lg lg-orch"></i>Orchestration</span>
+          <span><i class="lg lg-vec"></i>Vector &amp; Retrieval</span>
+          <span><i class="lg lg-infra"></i>Infra &amp; Serving</span>
+          <span><i class="lg lg-obs"></i>Observability</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUOTE ============ -->
+    <section class="quote-section" id="quote">
+      <div class="container">
+        <figure class="pull-quote reveal">
+          <blockquote>
+            <span class="italic">“The hard part of AI isn't the demo — it's everything in the eighteen months after.
+            That's the part we love.”</span>
+          </blockquote>
+          <figcaption>
+            <span class="quote-avatar" aria-hidden="true">AF</span>
+            <span class="quote-author">
+              <span class="quote-name">Aarav Mehta</span>
+              <span class="quote-role mono">Founder &amp; Principal Engineer</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <span class="eyebrow">06 — FAQ</span>
+          <h2 class="section-title">Questions, <span class="italic">answered.</span></h2>
+        </div>
+        <div class="faq">
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>Do you work with our existing data and infra?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><p>Yes. We meet your stack where it is — cloud or on-prem, your vector store, your model providers. We integrate, we don't rip and replace.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>How do you measure whether the AI actually works?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><p>Every engagement starts with an eval harness tied to your real outcomes. No vibes — we track accuracy, latency, and cost against a baseline.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>Who owns the code and models?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><p>You do. We hand over source, weights, infra-as-code, and documentation. No lock-in to us as a vendor.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>Can you operate the system after launch?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><p>If you want us to. We offer ongoing operate retainers covering SLOs, drift monitoring, and model refresh — or we train your team to run it.</p></div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-q" aria-expanded="false">
+              <span>How fast can we start?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><p>Discovery can begin within a week. Most teams have a working prototype in their hands inside a month.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final-cta" id="contact">
+      <canvas class="cta-lattice" id="cta-lattice" aria-hidden="true"></canvas>
+      <div class="container reveal">
+        <h2 class="final-title">Ready to ship AI that<br /><span class="italic">actually works?</span></h2>
+        <div class="final-actions">
+          <a href="mailto:hello@ayrafusionlabs.com" class="btn btn-primary" data-cursor="let's talk">
+            Book a 30-min discovery call <span aria-hidden="true">→</span>
+          </a>
+          <a href="mailto:hello@ayrafusionlabs.com" class="final-mail mono" data-cursor="email">hello@ayrafusionlabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-cols">
+      <div class="footer-col">
+        <h4 class="mono">Platform</h4>
+        <a href="#capabilities">LLM Engineering</a>
+        <a href="#capabilities">AI Agents</a>
+        <a href="#capabilities">RAG &amp; Search</a>
+        <a href="#capabilities">MLOps</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="mono">Company</h4>
+        <a href="#quote">About</a>
+        <a href="#work">Case Studies</a>
+        <a href="#contact">Careers</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="mono">Resources</h4>
+        <a href="#stack">Tech Stack</a>
+        <a href="#process">Engagement</a>
+        <a href="#faq">FAQ</a>
+        <a href="#metrics">Status</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="mono">Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Security</a>
+        <a href="#">DPA</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <a href="#top" class="brand brand-sm">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-mark-glyph"></span></span>
+        <span class="brand-name">AyraFusion</span>
+      </a>
+      <span class="footer-copy mono">© 2026 Ayra Fusion Labs</span>
+      <div class="footer-social">
+        <a href="#" aria-label="X / Twitter">X</a>
+        <a href="#" aria-label="GitHub">GH</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+      <span class="footer-made mono">Made in Ahmedabad</span>
+    </div>
+
+    <div class="wordmark" aria-hidden="true">AYRA FUSION LABS</div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
